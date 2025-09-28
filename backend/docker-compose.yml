@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: mongodb_container
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db # Persist MongoDB data outside the container
+    # environment:
+    #   # Set root username and password for authentication
+    #   MONGODB_INITDB_ROOT_USERNAME: admin
+    #   MONGODB_INITDB_ROOT_PASSWORD: hdgGGyyyh23342
+    restart: unless-stopped # Automatically restart the container unless manually stopped
+
+  server:
+    build: .
+    container_name: event_server
+    ports:
+      - "8001:8001"
+    environment:
+      - MONGODB_URI=mongodb://mongodb:27017/event_booking
+      - JWT_SECRET=sdkuhiunihi87834nj23bhgvh2kj2j
+      - PORT=8001
+    depends_on:
+      - mongodb
+    restart: unless-stopped
+
+volumes:
+  mongodb_data:
